@@ -1,0 +1,29 @@
+services:
+  identity-service:
+    build: ./identity-service
+    ports:
+      - "3001:3001"
+
+  inventory-service:
+    build: ./inventory-service
+    ports:
+      - "3002:3002"
+
+  payment-service:
+    build: ./payment-service
+    ports:
+      - "3003:3003"
+
+  booking-service:
+    build: ./booking-service
+    ports:
+      - "3004:3004"
+    # Inside Docker the services reach each other by their names, not localhost.
+    environment:
+      - IDENTITY_URL=http://identity-service:3001
+      - INVENTORY_URL=http://inventory-service:3002
+      - PAYMENT_URL=http://payment-service:3003
+    depends_on:
+      - identity-service
+      - inventory-service
+      - payment-service
